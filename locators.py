@@ -21,7 +21,7 @@ BORDER_INPUT_ELEMENT = (By.XPATH, "//div[contains(@class,'input_inputError')]")
 
 BUTTON_ADD_AD = (By.XPATH, "//button[text()='Разместить объявление']")
 MODAL_WINDOW = (By.CSS_SELECTOR, "form.popUp_shell__LuyqR")
-HEADER_MODAL_WIND = (By.CSS_SELECTOR, "h1.h1")
+HEADER_MODAL_WIND = (By.XPATH, "//h1[text()='Чтобы разместить объявление, авторизуйтесь']")
 HEADER_NEW_AD = (By.XPATH, "//h1[text()='Новое объявление']")
 
 #Форма создания объявления
@@ -32,14 +32,12 @@ DROPDOWN_CATEGORY_AD = (
     By.XPATH,
     "//input[@name='category']/following-sibling::button[@type='button']"
 ) #Селектор категории
-SELECT_CATEGORY_AUTO = (
-    By.XPATH,
-    "//button[@type='button'][.//span[normalize-space()='Авто'] or normalize-space()='Авто']"
-) #Выбор категории из дропдауна
+SELECT_CATEGORY_AUTO = (By.XPATH, "//button[@type='button'][.//span[contains(text(),'Авто')]]")
+#Выбор категории из дропдауна
 WIND_WITH_DROPDOWN_CATEGORY = (By.CSS_SELECTOR, 'div.dropDownMenu_optionsMobile__LmXZM')
 
 DROPDOWN_CITY_AD = (By.CSS_SELECTOR, "input[name='city'] + button") #Селектор города
-SELECT_CITY_SPB = (By.XPATH, "//button[@type='button'][.//span[normalize-space()='Санкт-Петербург'] or normalize-space()='Санкт-Петербург']") #Выбор города из дропдауна 
+SELECT_CITY_SPB = (By.XPATH, "//button[@type='button'][.//span[contains(text(),'Санкт-Петербург')]]") #Выбор города из дропдауна 
 
 RADIOBUTTON_STATE_UNPUT = (By.CSS_SELECTOR, "div.radioUnput_inputRegular__FbVbr") #Радиобаттон Новый/БУ
 DESCRIPTION_AD = (By.XPATH, "//textarea[@name='description']") #Поле описание

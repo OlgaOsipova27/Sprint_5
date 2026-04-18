@@ -1,0 +1,3 @@
+
+REGISTERED_EMAIL = "osipova_32_5@ya.ru"
+REGISTERED_PASSWORD = "osipova123321!"

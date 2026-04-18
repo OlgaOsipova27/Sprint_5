@@ -1,48 +1,24 @@
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions
-from selenium.webdriver.support.wait import WebDriverWait
+from helpers.flows import login_registered_user
+from helpers.testing_data import REGISTERED_EMAIL, REGISTERED_PASSWORD
+from config import URL_MAIN_PAGE
 
-import pytest
 import locators
 
-def wait_for_element(browser, locator, timeout=10):
-    WebDriverWait(browser, timeout).until(expected_conditions.visibility_of_element_located(locator))
 
-def click_element(browser, locator):
-    browser.find_element(*locator).click()
+def test_registered_user_main_page_url_after_login(browser):
+    login_registered_user(browser, REGISTERED_EMAIL, REGISTERED_PASSWORD)
 
-def fill_input(browser, locator, text):
-    element = browser.find_element(*locator)
-    element.send_keys(text)
+    assert URL_MAIN_PAGE in browser.current_url
 
-def perform_entry_setup(browser):
-    wait_for_element(browser, locators.BUTTON_ENTRY_AND_REGISTRATION)
-    click_element(browser, locators.BUTTON_ENTRY_AND_REGISTRATION)
-    wait_for_element(browser, locators.BUTTON_NO_ACCOUNT)
-    wait_for_element(browser, locators.INPUT_EMAIL)
 
-#Login пользователя
+def test_registered_user_name_is_displayed_after_login(browser):
+    login_registered_user(browser, REGISTERED_EMAIL, REGISTERED_PASSWORD)
 
-def test_login_registred_user(browser, registered_email, registered_password):
-
-    perform_entry_setup(browser)
-
-    fill_input(browser, locators.INPUT_EMAIL, registered_email)
-    fill_input(browser, locators.INPUT_PASSWORD, registered_password)
-
-    click_element(browser, locators.BUTTON_ENTRY)
-
-    wait_for_element(browser, locators.BUTTON_EXIT)
-
-    avatar = browser.find_element(*locators.AVATAR)
-
-    assert 'https://qa-desk.stand.praktikum-services.ru/' in browser.current_url
     assert 'User' in browser.find_element(*locators.NAME_USER).text
-    assert avatar.is_displayed()
-
-   
 
 
+def test_registered_user_avatar_is_displayed_after_login(browser):
+    login_registered_user(browser, REGISTERED_EMAIL, REGISTERED_PASSWORD)
 
-
+    assert browser.find_element(*locators.AVATAR).is_displayed()
+    
